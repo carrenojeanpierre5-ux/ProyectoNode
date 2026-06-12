@@ -8,48 +8,329 @@
         "env": []
     },
     {
-        "id": "1c198df7091a8efc",
-        "type": "inject",
-        "z": "2f1d9171152d3dbe",
-        "name": "",
-        "props": [
+        "id": "937a21f00cc74c36",
+        "type": "tab",
+        "label": "Flujo 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "af07dffbb642a26e",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "9dd760c0e1f7328b",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "877de6b7e1c5a7c6",
+        "breakpoints": [
             {
-                "p": "payload"
+                "name": "Default",
+                "px": 0,
+                "cols": 3
             },
             {
-                "p": "topic",
-                "vt": "str"
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
             }
         ],
-        "repeat": "",
-        "crontab": "",
-        "once": false,
-        "onceDelay": 0.1,
-        "topic": "",
-        "payload": "",
-        "payloadType": "date",
-        "x": 450,
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "79659e02ca33cca6",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "af07dffbb642a26e",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "9dd760c0e1f7328b",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "877de6b7e1c5a7c6",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "b18ea3500964523f",
+        "type": "http in",
+        "z": "2f1d9171152d3dbe",
+        "name": "",
+        "url": "/API/6toA/Pedro",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 260,
         "y": 220,
         "wires": [
             [
-                "31c42c53f324bf27"
+                "d0aa70939711c7e4"
             ]
         ]
     },
     {
-        "id": "31c42c53f324bf27",
-        "type": "debug",
+        "id": "d0aa70939711c7e4",
+        "type": "function",
         "z": "2f1d9171152d3dbe",
+        "name": "function 2",
+        "func": "let tipo = msg.req.query.tipo;\n\nif (tipo === \"ubicacion\") {\n    msg.payload = {\n        laboratorio: \"Laboratorio de Redes\",\n        bloque: \"Bloque de Ingeniería\"\n    };\n}\nelse {\n    msg.payload = {\n        sistema: \"Monitoreo Energético\",\n        consumo_kwh: (Math.random() * (15 - 1) + 1).toFixed(2),\n        unidad: \"kWh\"\n    };\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 220,
+        "wires": [
+            [
+                "ae0f8813bb8f08e3"
+            ]
+        ]
+    },
+    {
+        "id": "ae0f8813bb8f08e3",
+        "type": "http response",
+        "z": "2f1d9171152d3dbe",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 730,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "2dfdaedfa1a85722",
+        "type": "http request",
+        "z": "937a21f00cc74c36",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:1880/API/6toA/Pedro",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 160,
+        "wires": [
+            [
+                "2e14643dc3194898"
+            ]
+        ]
+    },
+    {
+        "id": "2e14643dc3194898",
+        "type": "debug",
+        "z": "937a21f00cc74c36",
         "name": "debug 1",
         "active": true,
         "tosidebar": true,
         "console": false,
         "tostatus": false,
-        "complete": "false",
+        "complete": "payload",
+        "targetType": "msg",
         "statusVal": "",
         "statusType": "auto",
-        "x": 680,
-        "y": 220,
+        "x": 720,
+        "y": 160,
         "wires": []
+    },
+    {
+        "id": "665399b71dc7b628",
+        "type": "http request",
+        "z": "937a21f00cc74c36",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:1880/API/6toA/Pedro?tipo=ubicacion",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 530,
+        "y": 240,
+        "wires": [
+            [
+                "b406141fdb08ae9f"
+            ]
+        ]
+    },
+    {
+        "id": "b406141fdb08ae9f",
+        "type": "function",
+        "z": "937a21f00cc74c36",
+        "name": "function 2",
+        "func": "msg.payload = JSON.parse(msg.payload);\n\nmsg.payload = {\n    laboratorio: msg.payload.laboratorio,\n    bloque: msg.payload.bloque\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 240,
+        "wires": [
+            [
+                "7e7f013a6422a778"
+            ]
+        ]
+    },
+    {
+        "id": "7e7f013a6422a778",
+        "type": "debug",
+        "z": "937a21f00cc74c36",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 920,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "bfdb4913261173ae",
+        "type": "ui-button",
+        "z": "937a21f00cc74c36",
+        "group": "79659e02ca33cca6",
+        "name": "",
+        "label": "Consulta Consumo Energetico",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 230,
+        "y": 160,
+        "wires": [
+            [
+                "2dfdaedfa1a85722"
+            ]
+        ]
+    },
+    {
+        "id": "9ca5fadfc12b8452",
+        "type": "ui-button",
+        "z": "937a21f00cc74c36",
+        "group": "79659e02ca33cca6",
+        "name": "",
+        "label": "Consulta ubicacion del laboratorio",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 240,
+        "y": 240,
+        "wires": [
+            [
+                "665399b71dc7b628"
+            ]
+        ]
     }
 ]
